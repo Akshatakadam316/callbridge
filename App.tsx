@@ -1,45 +1,191 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import React, { useState } from 'react';
+
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  Text,
+  View,
+  Alert,
+  BackHandler,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+import { NavigationContainer } from '@react-navigation/native';
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+import LoginScreen from './screens/Login';
+
+type RootStackParamList = {
+  Login: undefined;
+  Dashboard: { user_id: string };
+  Logs: { user_id: string };
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+function DashboardScreen({ route, navigation }: any) {
+  const userId = route.params?.user_id;
 
   return (
     <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+      <Text style={styles.title}>Welcome to CallBridge</Text>
+
+      <Text style={styles.subtitle}>
+        Dashboard
+      </Text>
+
+      <Text style={styles.info}>
+        User ID: {userId || 'Not available'}
+      </Text>
+
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => navigation.navigate('Logs', { user_id: userId })}
+      >
+        <Text style={styles.buttonText}>Packet Logs</Text>
+      </TouchableOpacity>
     </View>
+  );
+}
+
+function PacketLogScreen({ route }: any) {
+  const userId = route.params?.user_id;
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Packet Logs</Text>
+
+      <Text style={styles.info}>
+        User ID: {userId || 'Not available'}
+      </Text>
+
+      <Text style={styles.subtitle}>
+        No packet logs available.
+      </Text>
+    </View>
+  );
+}
+
+export default function App() {
+  const [authenticatedUserId, setAuthenticatedUserId] =
+    useState<string | null>(null);
+
+  return (
+    <NavigationContainer>
+      <Stack.Navigator
+        initialRouteName="Login"
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: '#004868',
+          },
+          headerTitleStyle: {
+            color: 'white',
+            fontWeight: 'bold',
+          },
+          headerTintColor: 'white',
+        }}
+      >
+        <Stack.Screen
+          name="Login"
+          options={{
+            title: 'Login',
+            headerBackVisible: false,
+          }}
+        >
+          {(props) => (
+            <LoginScreen
+              {...props}
+              onLoginSuccess={(userId: string) => {
+                setAuthenticatedUserId(userId);
+                props.navigation.replace('Dashboard', {
+                  user_id: userId,
+                });
+              }}
+            />
+          )}
+        </Stack.Screen>
+
+        <Stack.Screen
+          name="Dashboard"
+          component={DashboardScreen}
+          options={({ navigation }) => ({
+            title: 'Home',
+            headerBackVisible: false,
+            headerRight: () => (
+              <Text
+                onPress={() => {
+                  Alert.alert(
+                    'Exit App',
+                    'Do you want to exit?',
+                    [
+                      { text: 'Cancel', style: 'cancel' },
+                      {
+                        text: 'Yes',
+                        onPress: () => BackHandler.exitApp(),
+                      },
+                    ],
+                  );
+                }}
+                style={styles.closeButton}
+              >
+                Close
+              </Text>
+            ),
+          })}
+        />
+
+        <Stack.Screen
+          name="Logs"
+          component={PacketLogScreen}
+          options={{
+            title: 'Packet Logs',
+          }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#F4F7FA',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  title: {
+    fontSize: 25,
+    fontWeight: 'bold',
+    color: '#004868',
+    marginBottom: 15,
+  },
+  subtitle: {
+    fontSize: 18,
+    color: '#444',
+    marginBottom: 15,
+  },
+  info: {
+    fontSize: 15,
+    color: '#555',
+    marginBottom: 20,
+  },
+  button: {
+    backgroundColor: '#004868',
+    paddingVertical: 14,
+    paddingHorizontal: 30,
+    borderRadius: 8,
+  },
+  buttonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  closeButton: {
+    color: 'white',
+    fontSize: 18,
+    marginRight: 15,
+    fontWeight: 'bold',
   },
 });
-
-export default App;
