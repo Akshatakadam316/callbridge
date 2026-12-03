@@ -1,6 +1,4 @@
-
 import React, { useState } from 'react';
-
 import {
   Text,
   View,
@@ -9,16 +7,17 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
-
 import { NavigationContainer } from '@react-navigation/native';
-
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
+import SplashScreen from './screens/SplashScreen';
 import LoginScreen from './screens/Login';
+import Dashboard from './screens/Dashboard';
 
-type RootStackParamList = {
-  Login: undefined;
-  Dashboard: { user_id: string };
+export type RootStackParamList = {
+  SplashScreen: undefined;
+  Login: { device_id?: string } | undefined;
+  Dashboard: { user_id: string; device_id?: string };
   Logs: { user_id: string };
 };
 
@@ -31,13 +30,9 @@ function DashboardScreen({ route, navigation }: any) {
     <View style={styles.container}>
       <Text style={styles.title}>Welcome to CallBridge</Text>
 
-      <Text style={styles.subtitle}>
-        Dashboard
-      </Text>
+      <Text style={styles.subtitle}>Dashboard</Text>
 
-      <Text style={styles.info}>
-        User ID: {userId || 'Not available'}
-      </Text>
+      <Text style={styles.info}>User ID: {userId || 'Not available'}</Text>
 
       <TouchableOpacity
         style={styles.button}
@@ -56,13 +51,9 @@ function PacketLogScreen({ route }: any) {
     <View style={styles.container}>
       <Text style={styles.title}>Packet Logs</Text>
 
-      <Text style={styles.info}>
-        User ID: {userId || 'Not available'}
-      </Text>
+      <Text style={styles.info}>User ID: {userId || 'Not available'}</Text>
 
-      <Text style={styles.subtitle}>
-        No packet logs available.
-      </Text>
+      <Text style={styles.subtitle}>No packet logs available.</Text>
     </View>
   );
 }
@@ -70,11 +61,12 @@ function PacketLogScreen({ route }: any) {
 export default function App() {
   const [authenticatedUserId, setAuthenticatedUserId] =
     useState<string | null>(null);
+  const [deviceId, setDeviceId] = useState<string | null>(null);
 
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Login"
+        initialRouteName="SplashScreen"
         screenOptions={{
           headerStyle: {
             backgroundColor: '#004868',
@@ -87,52 +79,50 @@ export default function App() {
         }}
       >
         <Stack.Screen
+          name="SplashScreen"
+          component={SplashScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
           name="Login"
           options={{
             title: 'Login',
             headerBackVisible: false,
           }}
         >
-          {(props) => (
-            <LoginScreen
-              {...props}
-              onLoginSuccess={(userId: string) => {
-                setAuthenticatedUserId(userId);
-                props.navigation.replace('Dashboard', {
-                  user_id: userId,
-                });
-              }}
-            />
-          )}
+          {(props) => {
+            const routeDeviceId =
+              (props.route.params as { device_id?: string } | undefined)
+                ?.device_id ?? deviceId;
+
+            return (
+              <LoginScreen
+                {...props}
+                {...({
+                  deviceId: routeDeviceId,
+                  onLoginSuccess: (userId: string) => {
+                    setAuthenticatedUserId(userId);
+                    setDeviceId(routeDeviceId ?? null);
+                    props.navigation.replace('Dashboard', {
+                      user_id: userId,
+                      device_id: routeDeviceId,
+                    });
+                  },
+                } as any)}
+              />
+            );
+          }}
         </Stack.Screen>
 
         <Stack.Screen
           name="Dashboard"
-          component={DashboardScreen}
-          options={({ navigation }) => ({
-            title: 'Home',
-            headerBackVisible: false,
-            headerRight: () => (
-              <Text
-                onPress={() => {
-                  Alert.alert(
-                    'Exit App',
-                    'Do you want to exit?',
-                    [
-                      { text: 'Cancel', style: 'cancel' },
-                      {
-                        text: 'Yes',
-                        onPress: () => BackHandler.exitApp(),
-                      },
-                    ],
-                  );
-                }}
-                style={styles.closeButton}
-              >
-                Close
-              </Text>
-            ),
-          })}
+          component={Dashboard}
+          options={{
+            headerShown: false,
+          }}
         />
 
         <Stack.Screen
