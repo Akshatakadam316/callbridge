@@ -84,7 +84,7 @@ export default function Login({ onLogin, initialError = null }: LoginProps) {
         return;
       }
 
-      const response = await fetch('http://192.168.1.13:3000/api/login', {
+      const response = await fetch('http://192.168.1.204:3000/api/login', {
         method: 'POST',
         credentials: 'include',
         headers: {

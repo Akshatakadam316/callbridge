@@ -66,7 +66,7 @@ export default function Dashboard() {
     const currentDeviceId = deviceId || (await DeviceInfo.getUniqueId());
 
     try {
-      const response = await fetch(`http://192.168.1.13:3000/api/logout`, {
+      const response = await fetch(`http://192.168.1.204:3000/api/logout`, {
         method: 'POST', 
         headers: {
           'Content-Type': 'application/json',

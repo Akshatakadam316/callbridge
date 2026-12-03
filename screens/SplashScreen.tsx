@@ -24,7 +24,7 @@ export default function SplashScreen() {
       console.log('Device ID =>', deviceId);
 
       const response = await fetch(
-        'http://192.168.1.13:3000/api/app_check_device_login',
+        'http://192.168.1.204:3000/api/app_check_device_login',
         {
           method: 'POST',
           headers: {
