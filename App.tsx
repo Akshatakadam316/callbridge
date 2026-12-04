@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import {
   Text,
@@ -6,6 +7,7 @@ import {
   BackHandler,
   StyleSheet,
   TouchableOpacity,
+  StatusBar,
 } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -64,76 +66,83 @@ export default function App() {
   const [deviceId, setDeviceId] = useState<string | null>(null);
 
   return (
-    <NavigationContainer>
-      <Stack.Navigator
-        initialRouteName="SplashScreen"
-        screenOptions={{
-          headerStyle: {
-            backgroundColor: '#004868',
-          },
-          headerTitleStyle: {
-            color: 'white',
-            fontWeight: 'bold',
-          },
-          headerTintColor: 'white',
-        }}
-      >
-        <Stack.Screen
-          name="SplashScreen"
-          component={SplashScreen}
-          options={{
-            headerShown: false,
-          }}
-        />
+    <>
+   <StatusBar
+  barStyle="light-content"
+  hidden={false}
+/>
 
-        <Stack.Screen
-          name="Login"
-          options={{
-            title: 'Login',
-            headerBackVisible: false,
+      <NavigationContainer>
+        <Stack.Navigator
+          initialRouteName="SplashScreen"
+          screenOptions={{
+            headerStyle: {
+              backgroundColor: '#102F43',
+            },
+            headerTitleStyle: {
+              color: 'white',
+              fontWeight: 'bold',
+            },
+            headerTintColor: 'white',
           }}
         >
-          {(props) => {
-            const routeDeviceId =
-              (props.route.params as { device_id?: string } | undefined)
-                ?.device_id ?? deviceId;
+          <Stack.Screen
+            name="SplashScreen"
+            component={SplashScreen}
+            options={{
+              headerShown: false,
+            }}
+          />
 
-            return (
-              <LoginScreen
-                {...props}
-                {...({
-                  deviceId: routeDeviceId,
-                  onLoginSuccess: (userId: string) => {
-                    setAuthenticatedUserId(userId);
-                    setDeviceId(routeDeviceId ?? null);
-                    props.navigation.replace('Dashboard', {
-                      user_id: userId,
-                      device_id: routeDeviceId,
-                    });
-                  },
-                } as any)}
-              />
-            );
-          }}
-        </Stack.Screen>
+          <Stack.Screen
+            name="Login"
+            options={{
+              title: 'Login',
+              headerBackVisible: false,
+            }}
+          >
+            {(props) => {
+              const routeDeviceId =
+                (props.route.params as { device_id?: string } | undefined)
+                  ?.device_id ?? deviceId;
 
-        <Stack.Screen
-          name="Dashboard"
-          component={Dashboard}
-          options={{
-            headerShown: false,
-          }}
-        />
+              return (
+                <LoginScreen
+                  {...props}
+                  {...({
+                    deviceId: routeDeviceId,
+                    onLoginSuccess: (userId: string) => {
+                      setAuthenticatedUserId(userId);
+                      setDeviceId(routeDeviceId ?? null);
+                      props.navigation.replace('Dashboard', {
+                        user_id: userId,
+                        device_id: routeDeviceId,
+                      });
+                    },
+                  } as any)}
+                />
+              );
+            }}
+          </Stack.Screen>
 
-        <Stack.Screen
-          name="Logs"
-          component={PacketLogScreen}
-          options={{
-            title: 'Packet Logs',
-          }}
-        />
-      </Stack.Navigator>
-    </NavigationContainer>
+          <Stack.Screen
+            name="Dashboard"
+            component={Dashboard}
+            options={{
+              headerShown: false,
+            }}
+          />
+
+          <Stack.Screen
+            name="Logs"
+            component={PacketLogScreen}
+            options={{
+              title: 'Packet Logs',
+            }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </>
   );
 }
 
