@@ -13,10 +13,9 @@ import {
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import LinearGradient from 'react-native-linear-gradient';
-import Icon from 'react-native-vector-icons/FontAwesome6';
-import AntDesign from 'react-native-vector-icons/AntDesign';
 import DeviceInfo from 'react-native-device-info';
 import { RootStackParamList } from '../App';
+import MaterialDesignIcons from '@react-native-vector-icons/material-design-icons'; 
 
 type LoginRouteProp = RouteProp<RootStackParamList, 'Login'>;
 type LoginNavProp = NativeStackNavigationProp<RootStackParamList, 'Login'>;
@@ -148,25 +147,25 @@ export default function Login({ onLogin, initialError = null }: LoginProps) {
           <View style={styles.card}>
             {/* Header */}
             <View style={styles.header}>
-              <View style={styles.iconBadge}>
-                <Icon name="bullhorn" size={24} color="#ffffff" solid />
-              </View>
-              <Text style={styles.title}>
-                CALL<Text style={styles.titleAccent}>BRIDGE</Text> SERVER
-              </Text>
-              <Text style={styles.subtitle}>
-                AUDIO BROADCAST &amp; WHITELIST PORTAL
-              </Text>
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>MCGM VTMS Integrated</Text>
-              </View>
+            <View style={styles.iconBadge}>
+              <MaterialDesignIcons name="bullhorn-outline" size={24} color="#ffffff" />
             </View>
+            <Text style={styles.title}>
+              CALL<Text style={styles.titleAccent}>BRIDGE</Text> SERVER
+            </Text>
+            <Text style={styles.subtitle}>
+              AUDIO BROADCAST &amp; WHITELIST PORTAL
+            </Text>
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>MCGM VTMS Integrated</Text>
+            </View>
+          </View>
 
             {/* Error Alert */}
             {error ? (
               <View style={styles.errorBox}>
-                <Icon
-                  name="circle-exclamation"
+                <MaterialDesignIcons
+                  name="alert-circle"
                   size={16}
                   color="#ef4444"
                   style={styles.errorIcon}
@@ -184,10 +183,10 @@ export default function Login({ onLogin, initialError = null }: LoginProps) {
                   focusedField === 'username' && styles.inputWrapperFocused,
                 ]}
               >
-                <Icon
-                  name="user"
-                  size={14}
-                  color={focusedField === 'username' ? '#1e3a8a' : '#94a3b8'}
+                <MaterialDesignIcons
+                  name="account"
+                  size={18}
+                  color='#94a3b8'
                   style={styles.leftIcon}
                 />
                 <TextInput
@@ -216,10 +215,10 @@ export default function Login({ onLogin, initialError = null }: LoginProps) {
                   focusedField === 'password' && styles.inputWrapperFocused,
                 ]}
               >
-                <Icon
+                <MaterialDesignIcons
                   name="lock"
-                  size={14}
-                  color={focusedField === 'password' ? '#1e3a8a' : '#94a3b8'}
+                  size={18}
+                  color= '#94a3b8'
                   style={styles.leftIcon}
                 />
                 <TextInput
@@ -242,9 +241,9 @@ export default function Login({ onLogin, initialError = null }: LoginProps) {
                   style={styles.rightIconBtn}
                   accessibilityLabel="Toggle password visibility"
                 >
-                  <Icon
-                    name={showPassword ? 'eye-slash' : 'eye'}
-                    size={15}
+                  <MaterialDesignIcons
+                    name={showPassword ? 'eye-off' : 'eye'}
+                    size={18}
                     color="#94a3b8"
                   />
                 </TouchableOpacity>
@@ -263,7 +262,7 @@ export default function Login({ onLogin, initialError = null }: LoginProps) {
               ) : (
                 <View style={styles.btnContent}>
                   <Text style={styles.submitBtnText}>Sign In to Call Bridge</Text>
-                  <AntDesign name="arrowright" color="#ffffff" size={20} />
+                  <MaterialDesignIcons name="arrow-right" color="#ffffff" size={20} />
                 </View>
               )}
             </TouchableOpacity>
