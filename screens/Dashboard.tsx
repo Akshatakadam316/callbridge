@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Video from 'react-native-video';
 import type { VideoRef } from 'react-native-video';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialDesignIcons from '@react-native-vector-icons/material-design-icons';
 import {
   Alert,
   Modal,
@@ -436,14 +436,14 @@ export default function DashboardScreen({ route, navigation }: Props) {
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       <View style={styles.header}>
-        <View style={styles.brandMark}><MaterialCommunityIcons name="bullhorn" size={21} color="#FFFFFF" /></View>
+        <View style={styles.brandMark}><MaterialDesignIcons name="bullhorn" size={21} color="#FFFFFF" /></View>
         <View style={styles.brandText}>
           <Text style={styles.brandName}>CALL<Text style={styles.brandAccent}>BRIDGE</Text></Text>
           <Text style={styles.brandCaption}>MCGM VTMS</Text>
         </View>
         <View style={styles.livePill}><View style={styles.liveDot} /><Text style={styles.liveText}>Live</Text></View>
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Menu and logout" style={styles.menuButton} onPress={logout}>
-          <MaterialCommunityIcons name="menu" size={24} color="#B9D6E7" />
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Log out" style={styles.menuButton} onPress={logout}>
+          <MaterialDesignIcons name="logout" size={24} color="#B9D6E7" />
         </TouchableOpacity>
       </View>
 
@@ -457,25 +457,25 @@ export default function DashboardScreen({ route, navigation }: Props) {
               <Text style={styles.heroTitle}>Audio Message Library &amp; Fleet Deployment</Text>
               <Text style={styles.heroDescription}>Select a clip, choose a vehicle profile, and deploy it to fleet units.</Text>
               <View style={styles.audioQuickActions}>
-                <TouchableOpacity style={styles.recordQuickButton} onPress={() => setAudioSection('Record')}><MaterialCommunityIcons name="microphone" size={15} color="#FFFFFF" /><Text style={styles.quickButtonText}>Record Voice</Text></TouchableOpacity>
-                <TouchableOpacity style={styles.uploadQuickButton} onPress={() => setAudioSection('Upload')}><MaterialCommunityIcons name="cloud-upload" size={16} color="#FFFFFF" /><Text style={styles.quickButtonText}>Upload File</Text></TouchableOpacity>
+                <TouchableOpacity style={styles.recordQuickButton} onPress={() => setAudioSection('Record')}><MaterialDesignIcons name="microphone" size={15} color="#FFFFFF" /><Text style={styles.quickButtonText}>Record Voice</Text></TouchableOpacity>
+                <TouchableOpacity style={styles.uploadQuickButton} onPress={() => setAudioSection('Upload')}><MaterialDesignIcons name="cloud-upload" size={16} color="#FFFFFF" /><Text style={styles.quickButtonText}>Upload File</Text></TouchableOpacity>
               </View>
             </View>
             <View style={styles.statsRow}>
-              <View style={styles.statCard}><MaterialCommunityIcons name="bus" size={23} color="#3B86B6" /><View style={styles.statCopy}><Text style={styles.statLabel}>TOTAL FLEET UNITS</Text><Text style={styles.statValue}>{fleetStats?.total_devices ?? '—'}</Text></View></View>
-              <View style={styles.statCard}><MaterialCommunityIcons name="harddisk" size={23} color="#5144C8" /><View style={styles.statCopy}><Text style={styles.statLabel}>UNITS WITH AUDIO</Text><Text style={styles.statValue}>{fleetStats?.devices_with_audio ?? '—'}</Text></View></View>
-              <View style={styles.statCard}><MaterialCommunityIcons name="signal" size={23} color="#4C9D7B" /><View style={styles.statCopy}><Text style={styles.statLabel}>ONLINE UNITS</Text><Text style={styles.statValue}>{fleetStats?.online_devices ?? '—'}</Text></View></View>
-              <View style={styles.statCard}><MaterialCommunityIcons name="file-music" size={23} color="#923CD0" /><View style={styles.statCopy}><Text style={styles.statLabel}>MASTER CLIPS</Text><Text style={styles.statValue}>{fleetStats?.total_clips ?? '—'}</Text></View></View>
+              <View style={styles.statCard}><MaterialDesignIcons name="bus" size={23} color="#3B86B6" /><View style={styles.statCopy}><Text style={styles.statLabel}>TOTAL FLEET UNITS</Text><Text style={styles.statValue}>{fleetStats?.total_devices ?? '—'}</Text></View></View>
+              <View style={styles.statCard}><MaterialDesignIcons name="harddisk" size={23} color="#5144C8" /><View style={styles.statCopy}><Text style={styles.statLabel}>UNITS WITH AUDIO</Text><Text style={styles.statValue}>{fleetStats?.devices_with_audio ?? '—'}</Text></View></View>
+              <View style={styles.statCard}><MaterialDesignIcons name="signal" size={23} color="#4C9D7B" /><View style={styles.statCopy}><Text style={styles.statLabel}>ONLINE UNITS</Text><Text style={styles.statValue}>{fleetStats?.online_devices ?? '—'}</Text></View></View>
+              <View style={styles.statCard}><MaterialDesignIcons name="file-music" size={23} color="#923CD0" /><View style={styles.statCopy}><Text style={styles.statLabel}>MASTER CLIPS</Text><Text style={styles.statValue}>{fleetStats?.total_clips ?? '—'}</Text></View></View>
             </View>
             <View style={styles.panel}>
-              <View style={styles.audioStudioHeading}><View style={styles.studioIcon}><MaterialCommunityIcons name="access-point" size={21} color="#FFFFFF" /></View><Text style={styles.audioStudioTitle}>Audio Deployment Studio</Text><Text style={styles.syncBadge}>REAL-TIME SYNC</Text></View>
+              <View style={styles.audioStudioHeading}><View style={styles.studioIcon}><MaterialDesignIcons name="access-point" size={21} color="#FFFFFF" /></View><Text style={styles.audioStudioTitle}>Audio Deployment Studio</Text><Text style={styles.syncBadge}>REAL-TIME SYNC</Text></View>
               {clipListError ? <View style={styles.serverWaitCard}><Text style={styles.serverWaitText}>{clipListError}</Text><View style={styles.serverWaitActions}><TouchableOpacity style={styles.waitButton} onPress={fetchAudioClips} disabled={clipListLoading}><Text style={styles.waitButtonText}>{clipListLoading ? 'Waiting…' : 'Wait'}</Text></TouchableOpacity><TouchableOpacity style={styles.unsupportedButton} onPress={() => Alert.alert('CallBridge isn’t supported yet', 'The CallBridge server did not respond. Check the server connection, then choose Wait to try again.')}><Text style={styles.unsupportedButtonText}>CallBridge isn’t supported yet</Text></TouchableOpacity></View></View> : null}
               <Text style={styles.panelDescription}>Select an audio clip, choose a vehicle profile, and deploy it.</Text>
-              <TouchableOpacity style={styles.createProfileButton} onPress={() => setProfileModalVisible(true)}><MaterialCommunityIcons name="folder-plus" size={15} color="#4C43B2" /><Text style={styles.createProfileText}>Create Profile</Text></TouchableOpacity>
+              <TouchableOpacity style={styles.createProfileButton} onPress={() => setProfileModalVisible(true)}><MaterialDesignIcons name="folder-plus" size={15} color="#4C43B2" /><Text style={styles.createProfileText}>Create Profile</Text></TouchableOpacity>
               <View style={styles.stepCard}>
                 <View style={styles.stepHeading}><View style={styles.stepTitleWrap}><View style={styles.stepNumber}><Text style={styles.stepNumberText}>1</Text></View><Text style={styles.stepTitle}>SELECT AUDIO CLIP</Text></View><Text style={styles.selectedBadge}>{selectedClip?.title ?? 'None Selected'}</Text></View>
                 <View style={styles.innerTabs}>
-                  {(['Library', 'Upload', 'Record'] as AudioSection[]).map(section => <TouchableOpacity key={section} onPress={() => setAudioSection(section)} style={[styles.innerTab, audioSection === section && styles.innerTabActive]}><MaterialCommunityIcons name={section === 'Upload' ? 'cloud-upload' : section === 'Record' ? 'microphone' : 'format-list-bulleted'} size={15} color={audioSection === section ? '#5145B8' : '#596674'} /><Text style={[styles.innerTabText, audioSection === section && styles.innerTabTextActive]}>{section}</Text></TouchableOpacity>)}
+                  {(['Library', 'Upload', 'Record'] as AudioSection[]).map(section => <TouchableOpacity key={section} onPress={() => setAudioSection(section)} style={[styles.innerTab, audioSection === section && styles.innerTabActive]}><MaterialDesignIcons name={section === 'Upload' ? 'cloud-upload' : section === 'Record' ? 'microphone' : 'format-list-bulleted'} size={15} color={audioSection === section ? '#5145B8' : '#596674'} /><Text style={[styles.innerTabText, audioSection === section && styles.innerTabTextActive]}>{section}</Text></TouchableOpacity>)}
                 </View>
                 {audioSection === 'Library' ? (
                   <>
@@ -484,7 +484,7 @@ export default function DashboardScreen({ route, navigation }: Props) {
                       <>
                         <TouchableOpacity style={styles.selectButton} onPress={() => setClipPickerVisible(true)} accessibilityRole="button">
                           <Text style={[styles.selectText, selectedClip && styles.selectTextChosen]}>{selectedClip?.title ?? '-- Choose an Audio Clip --'}</Text>
-                          <Text style={styles.chevron}>⌄</Text>
+                          <MaterialDesignIcons name="chevron-down" size={21} color="#71818D" />
                         </TouchableOpacity>
                         <View style={styles.audioPlayerCard}>
                           <View style={styles.audioPlayerHeading}>
@@ -509,13 +509,13 @@ export default function DashboardScreen({ route, navigation }: Props) {
                               />
                               <View style={styles.audioControlsRow}>
                                 <TouchableOpacity style={styles.playControl} onPress={() => setIsAudioPlaying(!isAudioPlaying)} accessibilityRole="button" accessibilityLabel={isAudioPlaying ? 'Pause audio' : 'Play audio'}>
-                                  <Text style={styles.playControlText}>{isAudioPlaying ? 'Ⅱ' : '▶'}</Text>
+                                  <MaterialDesignIcons name={isAudioPlaying ? 'pause' : 'play'} size={20} color="#89939A" />
                                 </TouchableOpacity>
                                 <Text style={styles.audioTimeText}>{formatAudioTime(audioCurrentTime)} / {formatAudioTime(audioDuration)}</Text>
                                 <TouchableOpacity style={styles.audioProgressTouch} onLayout={event => setProgressWidth(event.nativeEvent.layout.width)} onPress={event => { const ratio = Math.max(0, Math.min(1, event.nativeEvent.locationX / progressWidth)); const nextTime = ratio * audioDuration; setAudioCurrentTime(nextTime); playerRef.current?.seek(nextTime); }} accessibilityRole="adjustable" accessibilityLabel="Seek audio">
                                   <View style={styles.audioProgressTrack}><View style={[styles.audioProgressFill, { width: `${audioDuration ? Math.min(100, audioCurrentTime / audioDuration * 100) : 0}%` }]} /></View>
                                 </TouchableOpacity>
-                                <TouchableOpacity style={styles.volumeControl} onPress={() => setIsAudioMuted(!isAudioMuted)} accessibilityRole="button" accessibilityLabel={isAudioMuted ? 'Unmute audio' : 'Mute audio'}><Text style={styles.volumeControlText}>{isAudioMuted ? '◖×' : '◖))'}</Text></TouchableOpacity>
+                                <TouchableOpacity style={styles.volumeControl} onPress={() => setIsAudioMuted(!isAudioMuted)} accessibilityRole="button" accessibilityLabel={isAudioMuted ? 'Unmute audio' : 'Mute audio'}><MaterialDesignIcons name={isAudioMuted ? 'volume-mute' : 'volume-high'} size={19} color="#849098" /></TouchableOpacity>
                               </View>
                             </>
                           ) : <View style={styles.audioPlayerEmpty}><Text style={styles.audioPlayerEmptyText}>Choose a clip to play its preview.</Text></View>}
@@ -576,7 +576,7 @@ export default function DashboardScreen({ route, navigation }: Props) {
 </Text>
                   <TouchableOpacity style={styles.selectButton} onPress={selectClip}>
                     <Text style={[styles.selectText, selectedClip && styles.selectTextChosen]}>{selectedClip?.title ?? (clips.length ? 'Select audio clip' : 'Loading audio clips…')}</Text>
-                    <Text style={styles.chevron}>⌄</Text>
+                    <MaterialDesignIcons name="chevron-down" size={21} color="#71818D" />
                   </TouchableOpacity>
                   <Text style={styles.helperText}>Auto-matches slot per unit.</Text>
                 </View>
@@ -689,7 +689,7 @@ export default function DashboardScreen({ route, navigation }: Props) {
                       setClipPickerVisible(false);
                     }}
                   >
-                    {mainTab === 'Audio' ? null : <View style={styles.clipOptionIcon}><Text style={styles.libraryClipIconText}>♫</Text></View>}
+                    {mainTab === 'Audio' ? null : <View style={styles.clipOptionIcon}><MaterialDesignIcons name="music-note" size={19} color="#087CAB" /></View>}
                     <View style={styles.clipOptionBody}><Text style={mainTab === 'Audio' ? styles.clipOptionTextAudio : styles.clipOptionText}>{item.title}{mainTab === 'Audio' ? ` (${clipDetails.find(info => String(info.id) === item.id)?.duration_seconds ?? '—'}s)` : ''}</Text>{mainTab !== 'Audio' ? <Text style={styles.libraryClipMeta}>{clipDetails.find(info => String(info.id) === item.id)?.duration_seconds ?? '—'} sec · {clipDetails.find(info => String(info.id) === item.id)?.audio_format || 'Audio'}</Text> : null}</View>
                     {mainTab === 'Audio' ? <View style={styles.clipPickerRadio}>{selectedClip?.id === item.id ? <View style={styles.clipPickerRadioDot} /> : null}</View> : <Text style={styles.clipOptionSelect}>{selectedClip?.id === item.id ? 'Selected' : 'Select'}</Text>}
                   </TouchableOpacity>
@@ -704,7 +704,12 @@ export default function DashboardScreen({ route, navigation }: Props) {
       <View style={styles.tabBar}>
         {(['Audio', 'Broadcast'] as MainTab[]).map(tab => (
           <TouchableOpacity key={tab} accessibilityRole="button" accessibilityState={{ selected: mainTab === tab }} style={styles.tab} onPress={() => setMainTab(tab)}>
-            <Text style={[styles.tabIcon, mainTab === tab && styles.activeTabText]}>{tab === 'Broadcast' ? '◉' : tab === 'Audio' ? '♫' : '▣'}</Text>
+            <MaterialDesignIcons
+              name={tab === 'Broadcast' ? 'bullhorn' : 'music-note'}
+              size={21}
+              color={mainTab === tab ? '#078ECC' : '#91A1B0'}
+              style={styles.tabIcon}
+            />
             <Text style={[styles.tabText, mainTab === tab && styles.activeTabText]}>{tab}</Text>
           </TouchableOpacity>
         ))}
@@ -841,18 +846,15 @@ const styles = StyleSheet.create({
   hiddenAudioSource: { width: 1, height: 1, opacity: 0 },
   audioControlsRow: { minHeight: 42, flexDirection: 'row', alignItems: 'center', backgroundColor: '#F0F2F4', borderRadius: 24, paddingHorizontal: 8 },
   playControl: { width: 31, height: 31, alignItems: 'center', justifyContent: 'center' },
-  playControlText: { color: '#89939A', fontSize: 17, fontWeight: '800' },
   audioTimeText: { color: '#26343D', fontSize: 11, marginHorizontal: 8, fontVariant: ['tabular-nums'] },
   audioProgressTouch: { flex: 1, height: 30, justifyContent: 'center', paddingHorizontal: 2 },
   audioProgressTrack: { height: 5, backgroundColor: '#CBD0D3', borderRadius: 3, overflow: 'hidden' },
   audioProgressFill: { height: '100%', backgroundColor: '#818C92', borderRadius: 3 },
   volumeControl: { minWidth: 34, height: 32, alignItems: 'center', justifyContent: 'center', marginLeft: 6 },
-  volumeControlText: { color: '#849098', fontSize: 14, fontWeight: '800' },
   audioPlayerEmpty: { height: 42, backgroundColor: '#F0F2F4', borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   audioPlayerEmptyText: { color: '#7A8995', fontSize: 11 },
   clipModalClose: { minHeight: 42, backgroundColor: '#073653', borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginTop: 12 },
   clipModalCloseText: { color: 'white', fontSize: 12, fontWeight: '800' },
-  chevron: { color: '#71818D', fontSize: 18 },
   helperText: { color: '#7B8B97', fontSize: 10, lineHeight: 15, marginTop: 5 },
   choiceWrap: { flexDirection: 'row', flexWrap: 'wrap' },
   choice: { borderWidth: 1, borderColor: '#D7E1E8', borderRadius: 9, paddingVertical: 8, paddingHorizontal: 10, marginRight: 6, marginBottom: 4 },
@@ -913,7 +915,7 @@ const styles = StyleSheet.create({
   userId: { color: '#81909B', fontSize: 10, marginTop: 13, textAlign: 'right' },
   tabBar: { height: 62, flexDirection: 'row', backgroundColor: 'white', borderTopWidth: 1, borderTopColor: '#E0E7EC', paddingBottom: 3, marginBottom: 50 },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  tabIcon: { fontSize: 20, color: '#91A1B0', fontWeight: '800', marginBottom: 2 },
+  tabIcon: { marginBottom: 2 },
   tabText: { fontSize: 11, color: '#91A1B0', fontWeight: '600' },
   activeTabText: { color: '#078ECC', fontWeight: '900' },
   Description:{paddingTop:1}
