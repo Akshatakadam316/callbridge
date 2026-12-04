@@ -75,6 +75,8 @@ export default function DashboardScreen({ route, navigation }: Props) {
   const [profileDescription, setProfileDescription] = useState('');
   const [profileSaving, setProfileSaving] = useState(false);
   const [profileModalVisible, setProfileModalVisible] = useState(false);
+  const [recordModalVisible, setRecordModalVisible] = useState(false);
+  const [recordModalTab, setRecordModalTab] = useState<'Record Voice' | 'Upload File'>('Record Voice');
   const [deploySlot, setDeploySlot] = useState('1');
   const [audioActionBusy, setAudioActionBusy] = useState(false);
   const [audioNotice, setAudioNotice] = useState('');
@@ -457,8 +459,8 @@ export default function DashboardScreen({ route, navigation }: Props) {
               <Text style={styles.heroTitle}>Audio Message Library &amp; Fleet Deployment</Text>
               <Text style={styles.heroDescription}>Select a clip, choose a vehicle profile, and deploy it to fleet units.</Text>
               <View style={styles.audioQuickActions}>
-                <TouchableOpacity style={styles.recordQuickButton} onPress={() => setAudioSection('Record')}><MaterialDesignIcons name="microphone" size={15} color="#FFFFFF" /><Text style={styles.quickButtonText}>Record Voice</Text></TouchableOpacity>
-                <TouchableOpacity style={styles.uploadQuickButton} onPress={() => setAudioSection('Upload')}><MaterialDesignIcons name="cloud-upload" size={16} color="#FFFFFF" /><Text style={styles.quickButtonText}>Upload File</Text></TouchableOpacity>
+                <TouchableOpacity style={styles.recordQuickButton} onPress={() => { setRecordModalTab('Record Voice'); setRecordModalVisible(true); }}><MaterialDesignIcons name="microphone" size={15} color="#FFFFFF" /><Text style={styles.quickButtonText}>Record Voice</Text></TouchableOpacity>
+                <TouchableOpacity style={styles.uploadQuickButton} onPress={() => { setRecordModalTab('Upload File'); setRecordModalVisible(true); }}><MaterialDesignIcons name="cloud-upload" size={16} color="#FFFFFF" /><Text style={styles.quickButtonText}>Upload File</Text></TouchableOpacity>
               </View>
             </View>
             <View style={styles.statsRow}>
@@ -644,6 +646,63 @@ export default function DashboardScreen({ route, navigation }: Props) {
         )}
       </ScrollView>
 
+      <Modal transparent animationType="fade" visible={recordModalVisible} onRequestClose={() => setRecordModalVisible(false)}>
+        <View style={styles.recordModalBackdrop}>
+          <View style={styles.recordModalCard}>
+            <View style={styles.recordModalHeader}>
+              <View style={styles.recordModalHeading}>
+                <MaterialDesignIcons name={recordModalTab === 'Record Voice' ? 'microphone' : 'cloud-upload'} size={20} color={recordModalTab === 'Record Voice' ? '#E91E4D' : '#078BC8'} />
+                <Text style={styles.recordModalTitle}>{recordModalTab === 'Record Voice' ? 'Record Voice Announcement' : 'Upload Audio File'}</Text>
+              </View>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" onPress={() => setRecordModalVisible(false)}>
+                <MaterialDesignIcons name="close" size={21} color="#8293A0" />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.recordModalBody}>
+              <View style={styles.recordModalTabs}>
+                {(['Record Voice', 'Upload File'] as const).map(tab => (
+                  <TouchableOpacity key={tab} style={[styles.recordModalTab, recordModalTab === tab && styles.recordModalTabActive, recordModalTab === tab && tab === 'Upload File' && styles.recordModalTabUploadActive]} onPress={() => setRecordModalTab(tab)}>
+                    <MaterialDesignIcons name={tab === 'Record Voice' ? 'microphone' : 'cloud-upload'} size={16} color={recordModalTab === tab ? tab === 'Record Voice' ? '#E91E4D' : '#078BC8' : '#718198'} />
+                    <Text style={[styles.recordModalTabText, recordModalTab === tab && styles.recordModalTabTextActive, recordModalTab === tab && tab === 'Upload File' && styles.recordModalTabUploadTextActive]}>{tab}</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+
+              {recordModalTab === 'Record Voice' ? (
+                <View style={styles.recordModalRecorder}>
+                  <View style={styles.recordModalStatusRow}>
+                    <Text style={styles.recordModalReady}><Text style={styles.recordModalReadyDot}>● </Text>READY TO RECORD</Text>
+                    <Text style={styles.recordModalClock}>00:00</Text>
+                  </View>
+                  <TouchableOpacity style={styles.recordModalMicButton} accessibilityRole="button" accessibilityLabel="Start recording" onPress={() => Alert.alert('Recorder setup required', 'Voice recording needs a native audio recorder and microphone permission in this app.')}>
+                    <MaterialDesignIcons name="microphone" size={25} color="#FFFFFF" />
+                  </TouchableOpacity>
+                  <Text style={styles.recordModalHint}>Click the microphone to start recording.</Text>
+                </View>
+              ) : (
+                <View style={styles.recordModalUpload}>
+                  <Text style={styles.recordModalFieldLabel}>Select Audio File (All Formats Supported) *</Text>
+                  <TouchableOpacity style={styles.recordModalChooseFile} onPress={selectAudioFile}>
+                    <Text style={styles.recordModalChooseFileText}>{uploadFile?.name || 'Choose file'}</Text>
+                  </TouchableOpacity>
+                  <Text style={styles.recordModalFieldLabel}>Title *</Text>
+                  <TextInput value={audioTitle} onChangeText={setAudioTitle} placeholder="e.g. Swachh Bharat Anthem" placeholderTextColor="#94A3B8" style={styles.recordModalTitleInput} />
+                  <Text style={styles.recordModalFieldLabel}>Description (Optional)</Text>
+                  <TextInput value={audioDescription} onChangeText={setAudioDescription} placeholder="Brief notes about this announcement..." placeholderTextColor="#94A3B8" style={[styles.recordModalTitleInput, styles.recordModalDescriptionInput]} multiline />
+                </View>
+              )}
+
+              {recordModalTab === 'Record Voice' ? <TextInput value={audioTitle} onChangeText={setAudioTitle} placeholder="Announcement title (e.g., Morning Segregation Reminder)" placeholderTextColor="#94A3B8" style={styles.recordModalTitleInput} /> : null}
+              <View style={styles.recordModalActions}>
+                <TouchableOpacity style={styles.recordModalCancel} onPress={() => setRecordModalVisible(false)}><Text style={styles.recordModalCancelText}>Cancel</Text></TouchableOpacity>
+                <TouchableOpacity style={[styles.recordModalSave, recordModalTab === 'Upload File' && styles.recordModalUploadAction]} onPress={() => Alert.alert(recordModalTab === 'Record Voice' ? 'Recording not available' : 'File picker setup required', recordModalTab === 'Record Voice' ? 'Add the native recorder and microphone permission before saving a voice clip.' : 'Add a native document picker to select and upload an audio file.')}><Text style={styles.recordModalSaveText}>{recordModalTab === 'Record Voice' ? 'Save Voice Clip' : 'Upload to Library'}</Text></TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
       <Modal transparent animationType="fade" visible={profileModalVisible} onRequestClose={() => setProfileModalVisible(false)}>
         <View style={styles.clipModalBackdrop}>
           <View style={styles.clipModalCard}>
@@ -823,6 +882,38 @@ const styles = StyleSheet.create({
   selectText: { color: '#8293A0', fontSize: 13 },
   selectTextChosen: { color: '#15374C', fontWeight: '600' },
   clipModalBackdrop: { flex: 1, backgroundColor: 'rgba(3, 22, 34, 0.58)', justifyContent: 'center', padding: 22 },
+  recordModalBackdrop: { flex: 1, backgroundColor: 'rgba(15, 23, 42, 0.62)', justifyContent: 'center', alignItems: 'center', padding: 20 },
+  recordModalCard: { width: '100%', maxWidth: 704, backgroundColor: '#FFFFFF', borderRadius: 16, overflow: 'hidden', elevation: 18 },
+  recordModalHeader: { minHeight: 68, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 21, borderBottomWidth: 1, borderBottomColor: '#E3EAF0' },
+  recordModalHeading: { flexDirection: 'row', alignItems: 'center', gap: 9 },
+  recordModalTitle: { color: '#182638', fontSize: 16, fontWeight: '800' },
+  recordModalBody: { padding: 21 },
+  recordModalTabs: { flexDirection: 'row', marginBottom: 17 },
+  recordModalTab: { flex: 1, minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderBottomWidth: 2, borderBottomColor: 'transparent' },
+  recordModalTabActive: { borderBottomColor: '#E91E4D' },
+  recordModalTabUploadActive: { borderBottomColor: '#078BC8' },
+  recordModalTabText: { color: '#718198', fontSize: 13, fontWeight: '700' },
+  recordModalTabTextActive: { color: '#E91E4D' },
+  recordModalTabUploadTextActive: { color: '#078BC8' },
+  recordModalRecorder: { minHeight: 166, backgroundColor: '#F8FAFD', borderWidth: 1, borderColor: '#DCE5EF', borderRadius: 12, alignItems: 'center', padding: 15, marginBottom: 16 },
+  recordModalStatusRow: { width: '100%', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  recordModalReady: { color: '#647894', fontSize: 11, fontWeight: '800', letterSpacing: 0.4 },
+  recordModalReadyDot: { color: '#94A3B8' },
+  recordModalClock: { color: '#34445B', fontSize: 13, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  recordModalMicButton: { width: 64, height: 64, borderRadius: 32, backgroundColor: '#E91E4D', alignItems: 'center', justifyContent: 'center', marginTop: 19, elevation: 3 },
+  recordModalHint: { color: '#718198', fontSize: 12, fontWeight: '600', textAlign: 'center', marginTop: 7 },
+  recordModalUpload: { backgroundColor: '#FFFFFF', paddingVertical: 1, marginBottom: 0 },
+  recordModalFieldLabel: { color: '#394B60', fontSize: 11, fontWeight: '700', marginTop: 8, marginBottom: 6 },
+  recordModalChooseFile: { alignSelf: 'flex-start', backgroundColor: '#EEF7FC', borderRadius: 8, paddingHorizontal: 9, paddingVertical: 6, marginBottom: 8 },
+  recordModalChooseFileText: { color: '#087CAB', fontSize: 12, fontWeight: '600' },
+  recordModalTitleInput: { minHeight: 42, borderWidth: 1, borderColor: '#C9D7E6', borderRadius: 11, paddingHorizontal: 12, color: '#25364B', fontSize: 12 },
+  recordModalDescriptionInput: { minHeight: 52, textAlignVertical: 'top', paddingTop: 10 },
+  recordModalActions: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', marginTop: 18 },
+  recordModalCancel: { borderWidth: 1, borderColor: '#DCE5EF', borderRadius: 10, paddingHorizontal: 16, paddingVertical: 9, marginRight: 9 },
+  recordModalCancelText: { color: '#34445B', fontSize: 12, fontWeight: '700' },
+  recordModalSave: { backgroundColor: '#E91E4D', borderRadius: 10, paddingHorizontal: 16, paddingVertical: 10 },
+  recordModalUploadAction: { backgroundColor: '#078BC8' },
+  recordModalSaveText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
   clipModalCard: { backgroundColor: 'white', borderRadius: 16, padding: 16, maxHeight: '75%' },
   clipModalBackdropAudio: { flex: 1, backgroundColor: 'rgba(5, 14, 22, 0.72)', justifyContent: 'center', paddingHorizontal: 18, paddingVertical: 24 },
   clipModalCardAudio: { backgroundColor: '#4B4B50', borderRadius: 24, maxHeight: '91%', overflow: 'hidden', borderWidth: 1, borderColor: '#5A5A60', elevation: 14 },
